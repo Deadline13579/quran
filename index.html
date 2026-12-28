@@ -25,8 +25,8 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .dark #dim{opacity:.2}.dark dialog{filter:brightness(.8)}
 #say{position:fixed;left:50%;bottom:104px;transform:translateX(-50%);z-index:3;margin:0;padding:10px 16px;border-radius:12px;background:var(--ink);color:#fffbf6;width:max-content;max-width:calc(100% - 32px);text-align:center;opacity:0;transition:opacity .2s;pointer-events:none}
 #say.on{opacity:1}
-#hop{position:fixed;right:12px;bottom:69px;z-index:2;min-height:36px;height:36px;display:flex;align-items:center;gap:5px;padding:0 13px 0 9px;color:#fff;font-size:14px;font-weight:600}#hop::before{content:"";position:absolute;inset:2px 0 4px;z-index:-1;border-radius:10px;background:#b52424}#hop svg{width:15px;margin:0;fill:currentColor}
-@media(min-width:504px){#hop{right:calc(50% - 240px)}}
+#hop{position:fixed;right:12px;left:12px;bottom:69px;z-index:2;display:flex;justify-content:flex-end;gap:6px;pointer-events:none}#hop button{pointer-events:auto;position:relative;z-index:0;flex:0 1 auto;min-width:0;min-height:36px;height:36px;display:flex;align-items:center;gap:4px;padding:0 11px 0 7px;color:#fff;font-size:14px;font-weight:600;white-space:nowrap}#hop button[hidden]{display:none}#hop span{overflow:hidden;text-overflow:ellipsis}#hop button::before{content:"";position:absolute;inset:2px 0 4px;z-index:-1;border-radius:10px;background:var(--c)}#hop svg{width:15px;flex:none;margin:0;fill:currentColor}
+@media(min-width:504px){#hop{right:calc(50% - 240px);left:calc(50% - 240px)}}
 body:not(.slim) #hop{bottom:87px}#hop[hidden],.quiet #hop,.reading #hop{display:none}#hint:not([hidden])~#hop{bottom:150px}body:not(.slim) #hint:not([hidden])~#hop{bottom:164px}
 #hop:not([hidden])~#say{bottom:158px}#hint:not([hidden])~#hop:not([hidden])~#say{bottom:218px}
 #hint{position:fixed;left:12px;right:12px;bottom:84px;z-index:3;max-width:480px;margin:auto;display:flex;align-items:center;gap:4px;padding:4px 4px 4px 16px;border-radius:14px;background:var(--ink);color:#fffbf6}#hint[hidden],.reading #hint{display:none}#hint span{flex:1}#hint button{flex:none}body:not(.slim) #hint{bottom:98px}#hint:not([hidden])~#say{bottom:154px}
@@ -62,7 +62,7 @@ body:not(.slim) #hop{bottom:87px}#hop[hidden],.quiet #hop,.reading #hop{display:
 /* --hid: the part of the page the browser hides under its own bars. The end of a tilted page also gets free room below it */
 body{height:calc(100% - var(--hid,0px))}#bar,#hint,#hop,#say,#tr{margin-bottom:var(--hid,0px)!important}.long .view:has(.crop)::after{content:"";flex:none;height:64px}
 /* red ribbon hanging from the top edge of the bookmarked page, just left of the Juz; it slides in and out from above */
-.view{position:relative}.rib{position:absolute;top:0;width:15px;height:34px;pointer-events:none;background:linear-gradient(90deg,#a81c1c,#d43030 35%,#c42626 65%,#9c1717);clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);transform:translateY(-102%);transition:transform .45s cubic-bezier(.3,1.3,.5,1);z-index:1}.rib::before{content:"";position:absolute;inset:0 0 auto;height:7px;background:linear-gradient(#5a0c0c99,#5a0c0c00)}.marked .rib{transform:none}.fullp .juz{justify-self:end}.long .rib{width:27px;height:58px}
+.view{position:relative}.rib{position:absolute;top:0;width:15px;height:34px;pointer-events:none;clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);transform:translateY(-102%);transition:transform .45s cubic-bezier(.3,1.3,.5,1);z-index:1}.rib::before{content:"";position:absolute;inset:0 0 auto;height:7px;background:linear-gradient(#0007,#0000)}.rib.m0{background:linear-gradient(90deg,#a81c1c,#d43030 35%,#c42626 65%,#9c1717)}.rib.m1{background:linear-gradient(90deg,#1b4c9e,#3b7fd6 35%,#2f6fc6 65%,#164088)}.rib.m2{background:linear-gradient(90deg,#1a7440,#35a864 35%,#2a9756 65%,#14602f)}.k0 .m0,.k1 .m1,.k2 .m2{transform:none!important}.fullp .juz{justify-self:end}.long .rib{width:27px;height:58px}
 .numl{display:none}.long .num{display:none}.long .numl{display:block;flex:none;text-align:center;font-size:24px;font-weight:500;color:#9d8063;padding:0 0 24px}
 .page img{margin-inline:auto;margin-block:0}
 /* Evidence: under each passage, and one opening page per section */
@@ -94,15 +94,20 @@ body{height:calc(100% - var(--hid,0px))}#bar,#hint,#hop,#say,#tr{margin-bottom:v
 #where b{font-weight:600}#where span{font-size:14px}
 .slim #bar{height:48px;bottom:22px;border-radius:15px}
 .slim #bar button{min-height:44px;min-width:44px}
-.slim #where{padding:0 4px}.slim #where b,.slim #where span{display:inline;font-size:14px}
+.slim #where{padding:0 4px}.slim #where b,.slim #where span{font-size:14px;line-height:1.25}
 .quiet #bar{transform:translateY(200%);visibility:hidden;transition:transform .22s,visibility 0s .22s}
-#mark[aria-pressed=true] path{fill:var(--gold);stroke:var(--gold)}
+.m0{--c:#c42626}.m1{--c:#2f6fc6}.m2{--c:#2a9756}
+#bar .mk{color:var(--c)}body #bar .mk{min-width:40px;width:40px}.mk[aria-pressed=true] path{stroke:var(--c)}.m0[aria-pressed=true] path{fill:url(#g0)}.m1[aria-pressed=true] path{fill:url(#g1)}.m2[aria-pressed=true] path{fill:url(#g2)}
+@media(max-width:374px){body #bar .mk{min-width:30px;width:30px}body #bar button:not(.mk,#where){min-width:38px;width:38px}#bar{padding:0 2px}}
 </style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="g0"><stop stop-color="#a81c1c"/><stop offset=".35" stop-color="#d43030"/><stop offset=".65" stop-color="#c42626"/><stop offset="1" stop-color="#9c1717"/></linearGradient><linearGradient id="g1"><stop stop-color="#1b4c9e"/><stop offset=".35" stop-color="#3b7fd6"/><stop offset=".65" stop-color="#2f6fc6"/><stop offset="1" stop-color="#164088"/></linearGradient><linearGradient id="g2"><stop stop-color="#1a7440"/><stop offset=".35" stop-color="#35a864"/><stop offset=".65" stop-color="#2a9756"/><stop offset="1" stop-color="#14602f"/></linearGradient></defs></svg>
 <nav id="bar" aria-label="Reader">
 <button id="next" aria-label="Next page"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
 <button id="open" aria-label="Menu: pages, theme, save image"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14"/></svg></button>
 <button id="where"><b></b><span></span></button>
-<button id="mark" aria-label="Bookmark this page" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button>
+<button class="mk m2" id="mark2" aria-label="Green bookmark" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button>
+<button class="mk m1" id="mark1" aria-label="Blue bookmark" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button>
+<button class="mk m0" id="mark" aria-label="Red bookmark" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button>
 <button id="prev" aria-label="Previous page"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
 </nav>
 
@@ -142,7 +147,7 @@ details[open]>summary::after{transform:rotate(-135deg)}summary:focus-visible{out
 .row b{flex:1;font-size:16px;font-weight:600}
 .row[aria-current]{background:var(--tan)}
 .row i{font-style:normal;font-size:14px}
-.row svg{margin:0;width:20px;fill:var(--gold);stroke:var(--gold)}
+.row svg{margin:0;width:20px;fill:var(--c,var(--gold));stroke:var(--c,var(--gold))}
 </style>
 <style>
 @font-face{font-family:Dv;src:url(fonts/muraka.woff2);unicode-range:U+0780-07BF}
@@ -179,7 +184,7 @@ details[open]>summary::after{transform:rotate(-135deg)}summary:focus-visible{out
 </div>
 <div id="list"></div></dialog>
 <div id="hint" role="note" hidden><span>Hold a verse to read its meaning. Tap the page to hide the bar.</span><button id="hintx" aria-label="Close this message"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-<button id="hop" hidden><svg viewBox="0 0 24 24"><path d="M7 4h10v16l-5-4-5 4z"/></svg><span></span></button>
+<div id="hop" hidden><button class="m2"><svg viewBox="0 0 24 24"><path d="M7 4h10v16l-5-4-5 4z"/></svg><span></span></button><button class="m1"><svg viewBox="0 0 24 24"><path d="M7 4h10v16l-5-4-5 4z"/></svg><span></span></button><button class="m0"><svg viewBox="0 0 24 24"><path d="M7 4h10v16l-5-4-5 4z"/></svg><span></span></button></div>
 <p id="say" role="status"></p>
 <div id="dim"></div>
 
@@ -195,7 +200,10 @@ theme(get('quran-theme','light'));
 for(const k of['light','dark'])$(k).onclick=()=>{theme(k);put('quran-theme',k)};
 // all: every collection's pages, for the menu. pages: only the open collection, so swiping never leaves it.
 let area='ruq',tab='surah',idx=null,idxp=null;
-let all=[],pages=[],now=0,marks=get('quran-marks',[]).slice(-1); // one bookmark only: the most recent
+let all=[],pages=[],now=0,marks=[];
+// marks: the page of the red, the blue and the green bookmark, or null
+const COLOR=['Red','Blue','Green'],slots=(key,ok=()=>true)=>{const a=get(key,[]);return[0,1,2].map(i=>a?.[i]&&ok(a[i])?a[i]:null)};
+const ribs=()=>[0,1,2].map(i=>el('div','rib m'+i)),tie=(s,p)=>{const k=id(p);marks.forEach((m,i)=>s.classList.toggle('k'+i,m===k))},MK=['mark','mark1','mark2'];
 const id=p=>p.fav?`fav:${p.fav}:${p.n||'end'}`:p.full?`full:${p.n}`:(p.sec.id==='mine'?'':p.sec.id+':')+(p.about?'about':`${p.surah}-${p.from}-${p.to}`);
 const verses=p=>p.full?`Page ${p.n}`:p.about?'About the evidence':p.from===p.to?`Verse ${p.from}`:`Verses ${p.from}–${p.to}`;
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
@@ -205,25 +213,25 @@ const tag=g=>el('span','tag '+g.split(/[ ,]/)[0],g);
 const go=(i,smooth)=>{const s=stage.children[i];if(!s)return;
   shut();going=i;now=i;show();
   s.scrollIntoView({inline:'center',block:'nearest',behavior:smooth&&!matchMedia('(prefers-reduced-motion:reduce)').matches?'smooth':'instant'})};
-// The red button above the bar: shown while the bookmark of this area is on another page
-const spot=()=>{const m=marks[0];if(!m)return null;
-  if(area==='full'){const n=+m.slice(5);return{text:`Page ${n}`,go:()=>jump(n)}}
-  if(area==='fav'){const[,f,n]=m.split(':').map(Number);return{text:`${idx.names[f-1]}, page ${n}`,go:()=>f===pages[now].fav?hopTo(pages.findIndex(p=>p.n===n)):openFav(f,n)}}
+// Buttons above the bar: one for each bookmark of this area that is on another page
+const spot=i=>{const m=marks[i];if(!m)return null;
+  if(area==='full'){const n=+m.slice(5);return{text:`Page ${n}`,brief:n,go:()=>jump(n)}}
+  if(area==='fav'){const[,f,n]=m.split(':').map(Number);return{text:`${idx.names[f-1]}, page ${n}`,brief:idx.names[f-1],go:()=>f===pages[now].fav?hopTo(pages.findIndex(p=>p.n===n)):openFav(f,n)}}
   const p=all.find(p=>id(p)===m);return p&&{text:p.about?'About the evidence':`${p.name} ${p.from===p.to?p.from:p.from+'–'+p.to}`,go:()=>p.sec===pages[now].sec?go(pages.indexOf(p)):openAt(p)}};
-const hop=()=>{const p=pages[now],s=!p.end&&marks.includes(id(p))?null:spot();$('hop').hidden=!s;if(s){$('hop').lastChild.textContent=s.text;$('hop').setAttribute('aria-label',`Go to bookmark: ${s.text}`)}};
-$('hop').onclick=()=>spot()?.go();
-const show=()=>{const p=pages[now];hop();$('mark').disabled=!!p.end;
+const hop=()=>{const p=pages[now],k=p.end?null:id(p),S=[0,1,2].map(i=>marks[i]===k?null:spot(i)),many=S.filter(Boolean).length;$('hop').hidden=!many;
+  for(const b of $('hop').children){const i=+b.className[1],q=S[i];b.hidden=!q;if(q){b.lastChild.textContent=many>1?q.brief??q.text:q.text;b.setAttribute('aria-label',`Go to ${COLOR[i].toLowerCase()} bookmark: ${q.text}`)}}};
+for(const b of $('hop').children)b.onclick=()=>spot(+b.className[1])?.go();
+const show=()=>{const p=pages[now];hop();MK.forEach((q,i)=>{$(q).disabled=!!p.end;$(q).setAttribute('aria-pressed',!p.end&&marks[i]===id(p))});
   if(p.end){document.body.classList.remove('slim');$('where').children[0].textContent=p.fav?'End of Surah':'End of collection';$('where').children[1].textContent=p.sec.title;
-    $('prev').disabled=false;$('next').disabled=true;$('mark').setAttribute('aria-pressed',false);return}
-  if(p.full){document.body.classList.add('slim');$('where').children[0].textContent=p.fav?idx.names[p.fav-1]:`Page ${p.n}`;$('where').children[1].textContent=p.fav?` · Page ${p.n}`:` · Juz ${p.juz}`;near()}
+    $('prev').disabled=false;$('next').disabled=true;return}
+  if(p.full){document.body.classList.add('slim');$('where').children[0].textContent=p.fav?idx.names[p.fav-1]:`Page ${p.n}`;$('where').children[1].textContent=p.fav?`Page ${p.n}`:`Juz ${p.juz}`;near()}
   else{
   $('where').children[0].textContent=p.about?(stage.children[now].classList.contains('tall')?'About the evidence':p.sec.title):p.name;
   const slim=stage.children[now].classList.contains('tall');document.body.classList.toggle('slim',slim);
   $('where').children[1].textContent=p.about?(slim?'':'About the evidence'):slim?` ${p.from===p.to?p.from:p.from+'–'+p.to}`:`${p.from===p.to?p.from:p.from+'–'+p.to} · ${p.no} of ${p.sec.pages.length}`;}
   $('prev').disabled=now===0;$('next').disabled=now===pages.length-1;
-  $('mark').setAttribute('aria-pressed',marks.includes(id(p)));
   put('quran-last',id(p));put('quran-last-'+area,id(p))};
-const ribbons=()=>pages.forEach((p,i)=>{if(!p.end)stage.children[i].classList.toggle('marked',marks.includes(id(p)))});
+const ribbons=()=>pages.forEach((p,i)=>{if(!p.end)tie(stage.children[i],p)});
 const track=()=>{if(!pages.length)return;
   const at=Math.abs(stage.scrollLeft)/stage.clientWidth,i=Math.min(pages.length-1,Math.round(at));
   if(going!==null){if(Math.abs(at-going)<.02)going=null;return}
@@ -232,6 +240,7 @@ stage.addEventListener('scroll',track,{passive:true});
 for(const t of['touchstart','wheel','pointerdown'])stage.addEventListener(t,()=>{going=null},{passive:true});
 let hush;const say=t=>{$('say').textContent=t;$('say').className='on';clearTimeout(hush);hush=setTimeout(()=>{$('say').className=''},Math.max(1800,t.length*60))};
 let menu='full',picking=false;
+const flag=i=>{const g=$('mark').firstElementChild.cloneNode(true);g.classList.add('m'+i);g.setAttribute('role','img');g.setAttribute('aria-label',COLOR[i]+' bookmark');return g};
 const contents=()=>{shut();const L=$('list');L.replaceChildren();let sec,box;
   for(const b of document.querySelectorAll('[data-area]'))b.setAttribute('aria-pressed',b.dataset.area===menu);
   if(menu==='fav'&&tab!=='set')tab='surah';for(const b of document.querySelectorAll('[data-tab]'))b.hidden=menu==='fav'&&/juz|page/.test(b.dataset.tab);
@@ -241,7 +250,7 @@ const contents=()=>{shut();const L=$('list');L.replaceChildren();let sec,box;
   all.forEach(p=>{
     if(p.sec!==sec){sec=p.sec;box=el('details');box.open=sec===pages[now].sec;box.append(el('summary','',sec.title));L.append(box)}
     const r=el('button','row');r.append(el('b','',p.about?'About the evidence':`${p.name} ${p.from===p.to?p.from:p.from+'–'+p.to}`));
-    if(marks.includes(id(p))){r.append(el('i','','Bookmarked'));r.append($('mark').firstElementChild.cloneNode(true))}
+    if(marks.includes(id(p)))marks.forEach((m,i)=>{if(m===id(p))r.append(flag(i))})
     else if(p.grade)r.append(el('span','tag '+p.grade.split(/[ ,]/)[0],p.grade.split(',')[0]));
     if(p===pages[now])r.setAttribute('aria-current','page');
     r.onclick=()=>{sheet.close();p.sec===pages[now].sec?go(pages.indexOf(p)):openAt(p)};box.append(r)});
@@ -265,9 +274,9 @@ $('next').onclick=()=>go(now+1,1);$('prev').onclick=()=>go(now-1,1);
 $('open').onclick=$('where').onclick=()=>{if(pages.length){menu=area;picking=false;contents()}};
 $('shut').onclick=()=>sheet.close();
 sheet.onclick=e=>{if(e.target===sheet)sheet.close()};
-$('mark').onclick=()=>{if(!pages.length)return;track();const p=pages[now];if(p.end)return;const k=id(p),had=marks.includes(k),moved=marks.length>0;
-  marks=had?[]:[k];put(area==='ruq'?'quran-marks':'quran-marks-'+area,marks);ribbons();show();
-  say(had?'Bookmark removed':moved?`Bookmark moved to ${verses(p).toLowerCase()}`:`${verses(p)} bookmarked`)};
+MK.forEach((q,i)=>{$(q).onclick=()=>{if(!pages.length)return;track();const p=pages[now];if(p.end)return;const k=id(p),had=marks[i]===k,moved=!!marks[i],w=p.full?`page ${p.n}`:verses(p).toLowerCase();
+  marks=marks.map((m,j)=>j===i?had?null:k:m);put(area==='ruq'?'quran-marks':'quran-marks-'+area,marks);ribbons();show();
+  say(had?`${COLOR[i]} bookmark removed`:`${COLOR[i]} bookmark ${moved?'moved to':'on'} ${w}`)}});
 // Tap hides or shows the toolbar. Hold a verse to read its meaning
 let words=null,at=null,held=false,timer=0,px=0,py=0,lang=get('quran-lang','en');
 const load=()=>words??=fetch('meanings.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{words=null;throw e});
@@ -331,17 +340,18 @@ const fit=()=>{const SW=stage.clientWidth,SH=stage.clientHeight,tilt=sideways();
   const full=Math.min(SW,680),c=s.querySelector('.crop'),trim=p.trim??TRIM,c1=p.c1||0,c2=p.c2||0,H=p.tallest||p.h; // all pages of a favourite keep one letter size
   const extra=p.full?30:s.querySelector('.why')?.offsetHeight||0,natural=c?full*H/p.w:s.querySelector('.about,.end').offsetHeight;
   const tall=!!p.full||natural+extra>SH-100;s.classList.toggle('tall',tall);s.classList.remove('long');if(!c){s.classList.toggle('long',tilt);return}
-  let width=full,cut=0;
+  let width=full,cut=0,pad=0;
   if(tilt){s.classList.add('long','tall');cut=Math.min(64,trim);
     // the verses cover 85% of the whole screen; the Claude app already keeps a strip free on each side
     width=Math.min(SW,Math.round(.898*Math.max(screen.width,screen.height,SW)))}
-  else if(tall){const room=SH-80-extra,k=full/p.w;cut=Math.max(0,Math.min(trim,(natural-room)/2/k));
-    if((H-2*cut)*k>room+.5)width=room*p.w/(H-2*trim)}
+  else if(tall)for(let t=0;t<4;t++){const room=SH-80-extra-pad,k=full/p.w;width=full;cut=Math.max(0,Math.min(trim,(natural-room)/2/k));
+    if((H-2*cut)*k>room+.5)width=room*p.w/(H-2*trim);
+    // Ruqyah pages have no line above the verses, so the longest ones leave a little room for the ribbons
+    const f=(110-cut)*width/p.w-3;if(p.full||f+pad>=29)break;pad=Math.ceil(30-f)}
   width=Math.floor(width*2)/2;const k=width/p.w;s.querySelector('.head').style.width=width*.944+'px';
-  c.style.width=width+'px';c.style.paddingTop=tilt&&c1?'16px':'';c.firstChild.style.marginBlock=`${-(cut+c1)*k}px ${-(cut+c2)*k}px`;
-  const b=s.querySelector('.rib'),z=s.querySelector('.juz');b.style.right=(s.clientWidth-width*.944)/2+(z?z.offsetWidth-0+(tilt?14:9):0)+'px';
-  // Ruqyah pages have no line above the verses: on the longest ones the ribbon hangs in the side margin
-  const free=p.full||tilt?99:c.offsetTop+(110-cut)*k-3,slimrib=free<34;b.style.height=slimrib?'26px':'';b.style.width=slimrib?'12px':'';if(slimrib)b.style.right='3px'})};
+  c.style.width=width+'px';c.style.paddingTop=tilt&&c1?'16px':pad?pad+'px':'';c.firstChild.style.marginBlock=`${-(cut+c1)*k}px ${-(cut+c2)*k}px`;
+  const z=s.querySelector('.juz'),R=(s.clientWidth-width*.944)/2+(z?z.offsetWidth+(tilt?14:9):0),free=p.full||tilt?99:c.offsetTop+pad+(110-cut)*k-3;
+  s.querySelectorAll('.rib').forEach((b,i)=>{b.style.right=R+i*(tilt?34:19)+'px';b.style.height=free<34?Math.floor(free)+'px':''})})};
 const vv=window.visualViewport;let hid=0;
 const room=()=>{if(!vv||vv.scale>1.01||/INPUT/.test(document.activeElement?.tagName))return;
   const h=Math.max(0,Math.min(140,Math.round(document.documentElement.clientHeight-vv.height)));if(h===hid)return;
@@ -350,7 +360,7 @@ vv?.addEventListener('resize',room);addEventListener('orientationchange',()=>set
 let w=innerWidth;addEventListener('resize',()=>{if(!pages.length)return;shut();turn();fit();if(innerWidth!==w){w=innerWidth;go(now)}else show()});
 // Fill the swipe area with one collection only, at the given page
 const openAt=start=>{
-  if(area!=='ruq'){area='ruq';marks=get('quran-marks',[]).slice(-1).filter(m=>all.some(p=>id(p)===m))}
+  if(area!=='ruq'){area='ruq';marks=slots('quran-marks',m=>all.some(p=>id(p)===m))}
   pages=[...all.filter(p=>p.sec===start.sec),{sec:start.sec,end:true}]; // the last one is the end page, with the button to the next collection
   const last=pages.indexOf(start);stage.replaceChildren();
   pages.forEach((p,i)=>{const s=el('section','page'),v=el('div','view');
@@ -362,7 +372,7 @@ const openAt=start=>{
     s.style.background=p.paper;m.width=p.w;m.height=p.h;m.alt=`Surah ${p.name}, ${verses(p).toLowerCase()}`;
     m.decoding='sync';m.src='pages/'+p.image;
     m.onerror=()=>s.replaceChildren(Object.assign(el('p','',`${verses(p)} did not load. Check your connection and reopen the app.`),{dir:'ltr',style:'margin:auto;padding:24px'}));
-    v.append(el('div','rib'));s.classList.toggle('marked',marks.includes(id(p)));const h=el('div','head');h.dir='ltr';h.append(el('span','',p.name),el('span','time'));v.append(h);const f=el('div','leaf');m.draggable=false;f.append(m);const c=el('div','crop');c.append(f);v.append(c);if(p.note){const w=el('div','why note',p.note);w.dir='ltr';v.append(w)}if(p.why){const w=el('div','why');w.dir='ltr';w.append(tag(p.grade),el('p','',p.why));v.append(w)}s.append(v);stage.append(s)});
+    v.append(...ribs());tie(s,p);const h=el('div','head');h.dir='ltr';h.append(el('span','',p.name),el('span','time'));v.append(h);const f=el('div','leaf');m.draggable=false;f.append(m);const c=el('div','crop');c.append(f);v.append(c);if(p.note){const w=el('div','why note',p.note);w.dir='ltr';v.append(w)}if(p.why){const w=el('div','why');w.dir='ltr';w.append(tag(p.grade),el('p','',p.why));v.append(w)}s.append(v);stage.append(s)});
   clock();turn();fit();go(last)};
 const ruqyah=()=>openAt(all.find(p=>id(p)===get('quran-last-ruq',get('quran-last','')))||all[0]);
 
@@ -418,7 +428,7 @@ let favs=get('quran-favs',[]);favs=Array.isArray(favs)?favs.filter(n=>Number.isI
 const hold=(n,on)=>{favs=[...new Set(on?[...favs,n]:favs.filter(x=>x!==n))].sort((a,b)=>a-b);put('quran-favs',favs)};
 const openFav=async(f,n)=>{await index();const list=idx.on.flatMap(([a,b],i)=>f>=a&&f<=b?[i+1]:[]);if(!list.includes(n))n=list[0];
   await Promise.race([page(n).catch(()=>{}),new Promise(y=>setTimeout(y,8000))]);
-  area='fav';marks=get('quran-marks-fav',[]).slice(-1).filter(m=>+m.split(':')[1]===f||favs.includes(+m.split(':')[1]));clear();
+  area='fav';marks=slots('quran-marks-fav',m=>+m.split(':')[1]===f||favs.includes(+m.split(':')[1]));clear();
   const sec={id:'fav',title:idx.names[f-1]};const part=list.map((n,i)=>({c1:i?0:CUT[f-1][0],c2:i<list.length-1?0:CUT[f-1][1]})),tallest=Math.max(...list.map((n,i)=>idx.h[n-1]-part[i].c1-part[i].c2));
   // a Juz that begins with a later Surah on the same page is not this Surah's Juz
   const juz=n=>idx.juz.findLastIndex(([q,a])=>q<n||q===n&&+a.split(':')[0]<=f)+1;
@@ -429,7 +439,7 @@ const openFav=async(f,n)=>{await index();const list=idx.on.flatMap(([a,b],i)=>f>
     a.append(el('p','',`You have reached the end of ${idx.names[f-1]}.`),el('p','to',nx===f?'Start again with':i<0?'This is your last favourite. Start again with':'Next favourite'),el('h2','',idx.names[nx-1]),b);v.append(a);s.append(v);return s}));
   turn();go(list.indexOf(n));await Promise.race([stage.children[now].ready,new Promise(y=>setTimeout(y,3000))])};
 const hopTo=async i=>{const s=stage.children[i];if(!s)return;if(!s.firstChild){build(pages[i],s);clock();fit()}await Promise.race([s.ready,new Promise(y=>setTimeout(y,8000))]);go(i)};
-const openFull=async n=>{await index();area='full';marks=get('quran-marks-full',[]).slice(-1);
+const openFull=async n=>{await index();area='full';marks=slots('quran-marks-full');
   pages=idx.h.map((h,i)=>leafOf(i+1));clear();
   stage.replaceChildren(...pages.map(()=>{const s=el('section','page fullp tall');s.style.background='#fffbf7';return s}));
   turn();go(Math.min(604,Math.max(1,n||1))-1);word(pages[now],'2:1').catch(()=>{})};
@@ -443,7 +453,7 @@ const jump=async n=>{const s=stage.children[n-1];if(!s.firstChild){build(pages[n
   await Promise.race([s.ready,new Promise(y=>setTimeout(y,8000))]);if(pages[n-1]?.full)go(n-1)};
 const build=(p,s)=>{const v=el('div','view'),h=el('div','head'),f=el('div','leaf'),c=el('div','crop'),m=el('img');h.dir='ltr';
   h.append(el('span','',p.name),el('span','time'),el('span','juz',`Juz ${p.juz}`));m.width=p.w;m.height=p.h;m.draggable=false;m.alt='';m.style.visibility='hidden';
-  f.append(m);c.append(f);v.append(el('div','rib'),h,c,el('div','numl',p.n));s.classList.toggle('marked',marks.includes(id(p)));s.append(v,el('div','num',p.n));
+  f.append(m);c.append(f);v.append(...ribs(),h,c,el('div','numl',p.n));tie(s,p);s.append(v,el('div','num',p.n));
   m.decoding='sync';
   s.ready=page(p.n).then(async x=>{p.r=p.fav?x.r.filter(([k])=>+k.split(':')[k.startsWith('0:')?1:0]===p.fav):x.r;if(!v.isConnected)return;m.alt=`Qur’an page ${p.n}, ${p.name}`;s.url=URL.createObjectURL(new Blob([x.b],{type:'image/webp'}));m.src=s.url;await m.decode().catch(()=>{});m.style.visibility=''})
     .catch(()=>{if(v.isConnected)s.replaceChildren(Object.assign(el('p','',`Page ${p.n} did not load. Check your connection, then open the page again.`),{dir:'ltr',style:'margin:auto;padding:24px;text-align:center'}))})};
@@ -466,7 +476,7 @@ const plain=t=>t.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g,'');
 const finder=()=>{const L=$('list'),to=async(n,r)=>{r?.classList.add('wait');await jump(n);if(sheet.open)sheet.close()},cur=pages[now].n;
   for(const b of document.querySelectorAll('[data-tab]'))b.setAttribute('aria-pressed',b.dataset.tab===tab);
   const row=(a,b,c,n,on)=>{const r=el('button','row'),t=el('b','',b);if(c)t.append(el('small','',c));r.append(el('u','',a),t,el('i','',`Page ${n}`));if(on)r.setAttribute('aria-current','page');r.onpointerdown=()=>{page(n).catch(()=>{})};r.onclick=()=>to(n,r);return r};
-  if(tab!=='set'&&marks.length){const n=+marks[0].slice(5),r=row('',`Bookmark: page ${n}`,title(n),n);r.firstChild.replaceChildren($('mark').firstElementChild.cloneNode(true));L.append(r)}
+  if(tab!=='set')marks.forEach((m,i)=>{if(!m)return;const n=+m.slice(5),r=row('',`${COLOR[i]} bookmark: page ${n}`,title(n),n);r.firstChild.replaceChildren(flag(i));L.append(r)});
   if(tab==='surah')surahFind(idx.on[cur-1][0],(n,r)=>to(idx.start[n-1],r));
   if(tab==='juz')idx.juz.forEach(([n,a],i)=>L.append(row(i+1,`Juz ${i+1}`,`${idx.names[a.split(':')[0]-1]} ${a.split(':')[1]}`,n,i+1===pages[now].juz)));
   if(tab==='page'){const q=el('input'),b=el('button','','Open'),w=el('form','find'),e=el('p','none',`Type a page from 1 to 604. You are on page ${cur}.`);q.type='text';q.inputMode='numeric';q.id='pg';q.placeholder='Page number';q.setAttribute('aria-label','Page number');q.autocomplete='off';
@@ -480,7 +490,6 @@ for(const b of document.querySelectorAll('[data-area]'))b.onclick=async()=>{cons
 if(outside&&'serviceWorker' in navigator&&document.querySelector('link[rel=manifest]'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 fetch('verses.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
   all=d.flatMap(sec=>[...(sec.about?[{sec,about:sec.about,grade:sec.grade}]:[]),...sec.pages.map((p,i)=>Object.assign(p,{sec,no:i+1}))]);
-  marks=marks.filter(m=>all.some(p=>id(p)===m));
   // always opens in the full Qur’an, at the page last read there
   openFull(+String(get('quran-last-full','full:1')).slice(5)).then(()=>$('msg').remove()).catch(()=>{$('msg').remove();ruqyah()});
   load().catch(()=>{});setTimeout(keep,1500);
