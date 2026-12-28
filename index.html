@@ -116,6 +116,41 @@ body{height:calc(100% - var(--hid,0px))}#bar,#hint,#hop,#say,#tr{margin-bottom:v
 
 <style>
 dialog{border:0;padding:0;margin:auto auto 0;width:min(100%,560px);max-width:none;max-height:80%;background:var(--paper);color:var(--ink);border-radius:20px 20px 0 0;overflow-y:auto}
+#howto{margin-inline-start:auto;min-height:40px;padding:0 16px;border:1px solid var(--line);border-radius:12px;font-size:15px;font-weight:600}
+#tour{position:fixed;inset:0;width:100%;height:calc(100% - var(--hid,0px));max-width:none;max-height:none;margin:0;border-radius:0;overflow:hidden}
+#tour[open]{display:flex;flex-direction:column}
+#tour header{flex:none;padding:8px 8px 0 20px;font-size:15px;color:var(--gold);font-weight:600}
+#cards{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}#cards::-webkit-scrollbar{display:none}#cards:focus{outline:0}
+.card{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:min(22px,2.6vh);padding:4px 28px;text-align:center}
+.card h2{margin:0;font-size:25px;line-height:1.15;color:var(--ink);padding:0}.card p{margin:8px auto 0;max-width:21em;font-size:17px;line-height:1.45}
+#tour footer{flex:none;display:flex;flex-direction:column;align-items:center;gap:14px;padding:10px 20px 26px}
+#dots{display:flex;gap:7px}#dots i{width:7px;height:7px;border-radius:4px;background:var(--line);transition:width .2s,background .2s}#dots i.on{width:20px;background:var(--gold)}
+#tn{width:min(100%,360px);min-height:52px;border-radius:14px;background:var(--ink);color:#fffbf6;font-weight:600}
+/* the little phone; every size inside follows its font size */
+.sc{flex:none;position:relative;font-size:min(calc((100vh - 300px)/34),3.1vw,16px);width:22em;height:27em;border-radius:2em;border:.3em solid var(--ink);background:#fffbf7;overflow:hidden}
+.sc *{position:absolute;box-sizing:border-box}.sc .pg{left:0;top:-1em;width:100%;aspect-ratio:1284/1469}.sc .pg img{inset:0;width:100%;height:100%}
+.sc .hl{mix-blend-mode:multiply;border-radius:.4em;background:var(--h)}
+.sc .tip{width:3.4em;height:3.4em;margin:-1.7em;border-radius:50%;background:#4a311659;border:.2em solid #fffbf6;box-shadow:0 0 0 .15em #4a311680}
+.sc .bar{left:1em;right:1em;bottom:1em;height:3.6em;border-radius:1.2em;background:var(--tan);border:1px solid var(--line)}.sc .bar svg,.sc .fl{width:2.1em;height:2.1em;top:.7em;margin:0}
+.sc .fl{fill:var(--c);stroke:var(--c)}.sc .bar .ln{fill:none}
+.sc .rb{top:0;width:1.7em;height:3.8em;background:var(--c);clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%)}
+.sc .pan{left:0;right:0;bottom:0;padding:1.4em;border-radius:1.4em 1.4em 0 0;background:#fffbf6;border-top:1px solid var(--line);box-shadow:0 -.4em 1.4em #4a311630;text-align:start;font-size:1.12em;line-height:1.4}.sc .pan b,.sc .pan span{position:static;display:block}
+.sc .pl{right:1em;bottom:5.2em;padding:.35em .8em;border-radius:.7em;background:var(--c);color:#fff;font-weight:600;font-size:1.2em}
+.sc .seg{left:1em;right:1em;top:1.4em;height:3.4em;border-radius:1em;background:var(--tan);display:grid;grid-template-columns:1.1fr 1.05fr .85fr;padding:.3em}.sc .seg b{position:static;display:grid;place-items:center;font-size:1.08em;font-weight:400;border-radius:.7em}.sc .seg b:first-child{background:var(--ink);color:#fffbf6;font-weight:600}
+.sc .rw{left:1.2em;right:1.2em;height:4em;border-bottom:1px solid var(--tan);font-size:1.12em;text-align:start}.sc .rw b{left:2.6em;top:1em;font-weight:600}.sc .rw u{left:0;top:1em;text-decoration:none;color:var(--gold);font-weight:600}.sc .rw svg{right:0;top:.8em;width:2em;height:2em;margin:0;stroke:var(--gold);fill:none}.sc .rw .yes{fill:var(--gold)}.sc .rw .fl{right:auto;left:0;width:1.7em;height:1.7em;top:1em;fill:var(--c);stroke:var(--c)}.sc .rw .sw{left:0;top:1.3em;width:1.6em;height:.9em;border-radius:.3em;background:#ffe486;border:1px solid #d9b84a}
+.sc.ic{border:0;height:auto;width:18em;border-radius:4em;aspect-ratio:1}.sc.ic img{inset:0;width:100%;height:100%}
+.sc.side{width:32em;height:18em}.sc.side .pg{top:-9em}
+/* movement, only on the card being looked at */
+.on .mv{animation:mv 4s ease-in-out infinite}@keyframes mv{0%,18%{transform:none}48%,82%{transform:translateX(100%)}100%{transform:none}}
+.on .fg{animation:fg 4s ease-in-out infinite}@keyframes fg{0%,12%{transform:translateX(-5em);opacity:0}18%{transform:translateX(-5em);opacity:1}48%{transform:translateX(5em);opacity:1}56%,100%{transform:translateX(5em);opacity:0}}
+.on .ho{animation:ho 4s infinite}@keyframes ho{0%,8%{opacity:0;transform:scale(1.5)}16%,40%{opacity:1;transform:scale(.85)}50%,100%{opacity:0;transform:scale(1.5)}}
+.on .up{animation:up 4s infinite}@keyframes up{0%,30%{transform:translateY(105%)}42%,92%{transform:none}100%{transform:translateY(105%)}}
+.on .lit{animation:lit 4s infinite}@keyframes lit{0%,24%{opacity:0}32%,94%{opacity:1}100%{opacity:0}}
+.on .tw{animation:tw 4s infinite}@keyframes tw{0%,8%{opacity:0;transform:scale(1.4)}13%{opacity:1;transform:scale(.8)}18%{opacity:.5;transform:scale(1.2)}23%{opacity:1;transform:scale(.8)}36%,100%{opacity:0;transform:scale(1.4)}}
+.on .dr{animation:dr 4s infinite both}@keyframes dr{0%,12%{transform:translateY(-105%)}24%,94%{transform:none}100%{transform:translateY(-105%)}}.on .d1{animation-delay:.35s}.on .d2{animation-delay:.7s}
+.on .dn{animation:dn 4s infinite}@keyframes dn{0%,22%{transform:none}36%,86%{transform:translateY(150%)}100%{transform:none}}
+.on .t1{animation:t1 4s infinite}@keyframes t1{0%,8%{opacity:0;transform:scale(1.4)}18%{opacity:1;transform:scale(.8)}30%,100%{opacity:0;transform:scale(1.4)}}
+@media(orientation:landscape) and (max-height:560px){.card{flex-direction:row;gap:36px;text-align:start}.card p{margin-inline:0}.sc{font-size:min(2.1vh,1.4vw)}#tour footer{flex-direction:row;justify-content:center;padding:6px 20px 12px}#tn{width:200px;min-height:44px}}
 dialog::backdrop{background:#2b1c0c80}
 dialog header{display:flex;align-items:center;justify-content:space-between;padding:12px 8px 4px 20px}
 h1:focus{outline:0}
@@ -171,7 +206,7 @@ details[open]>summary::after{transform:rotate(-135deg)}summary:focus-visible{out
 <section id="tr" hidden aria-labelledby="tt"><div id="grip"><div><h2 id="tt" tabindex="-1"></h2><button id="trx" aria-label="Close meaning"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>
 <p id="mean" aria-live="polite"></p><p id="by"></p>
 <div id="foot"><button id="vn" aria-label="Next verse"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="pick" role="group" aria-label="Meaning in"><button data-lang="en">English</button><button data-lang="dv" class="dv" lang="dv" aria-label="Dhivehi">ދިވެހި</button></div><button id="vp" aria-label="Previous verse"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></section>
-<dialog id="sheet" aria-labelledby="h"><header><h1 id="h" tabindex="-1" autofocus>Menu</h1><button id="shut" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+<dialog id="sheet" aria-labelledby="h"><header><h1 id="h" tabindex="-1" autofocus>Menu</h1><button id="howto">Tutorial</button><button id="shut" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
 <div class="pick" id="area" role="group" aria-label="Area"><button data-area="full">Full Qur’an</button><button data-area="fav">Favourites</button><button data-area="ruq">Ruqyah</button></div>
 <div id="tabs" role="group" aria-label="Find a page" hidden><button data-tab="surah">Surah</button><button data-tab="juz">Juz</button><button data-tab="page">Page</button><button data-tab="set">Settings</button></div>
 <p id="kept" role="status" hidden></p>
@@ -189,6 +224,18 @@ details[open]>summary::after{transform:rotate(-135deg)}summary:focus-visible{out
 <div id="list"></div></dialog>
 <div id="hint" role="note" hidden><span>Hold a verse to read its meaning. Tap it twice to mark it as last read. Tap the page to hide the bar.</span><button id="hintx" aria-label="Close this message"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <div id="hop" hidden><button class="m2"><svg viewBox="0 0 24 24"><path d="M7 4h10v16l-5-4-5 4z"/></svg><span></span></button><button class="m1"><svg viewBox="0 0 24 24"><path d="M7 4h10v16l-5-4-5 4z"/></svg><span></span></button><button class="m0"><svg viewBox="0 0 24 24"><path d="M7 4h10v16l-5-4-5 4z"/></svg><span></span></button></div>
+<dialog id="tour" aria-label="Tutorial"><header><span id="tcount"></span><button id="tx" aria-label="Close tutorial"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+<div id="cards" tabindex="-1" autofocus>
+<section class="card"><div class="sc ic"><img alt="" src="icon-192.png"></div><div><h2>Welcome</h2><p>Swipe left to see how the app works.</p></div></section>
+<section class="card"><div class="sc"><div class="mv" style="inset:0"><div class="pg"><img alt="" src="pages/001-001-007-b.webp"></div><div class="pg" style="left:-100%"><img alt="" src="pages/002-001-005.webp"></div></div><div class="tip fg" style="left:50%;top:80%"></div></div><div><h2>Turn the page</h2><p>Swipe right for the next page, as in a printed mushaf. Swipe left to go back.</p></div></section>
+<section class="card"><div class="sc"><div class="pg"><img alt="" src="pages/001-001-007-b.webp"><i class="hl lit" style="--h:#ecd2ab;left:17.60%;top:31.93%;width:65.03%;height:10.42%"></i></div><div class="tip ho" style="left:52%;top:34%"></div><div class="pan up"><b>Al-Fatihah 1</b><span id="tmean"></span></div></div><div><h2>Read the meaning</h2><p>Press and hold a verse. Its meaning opens in English or Dhivehi.</p></div></section>
+<section class="card"><div class="sc"><div class="pg"><img alt="" src="pages/001-001-007-b.webp"><i class="hl lit" style="--h:#ffe486;left:24.53%;top:52.55%;width:67.76%;height:10.42%"></i></div><div class="tip tw" style="left:52%;top:55%"></div></div><div><h2>Mark your last read</h2><p>Tap a verse twice to highlight it in yellow. Tap it twice again to remove it.</p></div></section>
+<section class="card"><div class="sc"><div class="pg"><img alt="" src="pages/001-001-007-b.webp"></div><div class="rb m0 dr d0" style="right:1.6em"></div><div class="rb m1 dr d1" style="right:3.8000000000000003em"></div><div class="rb m2 dr d2" style="right:6.0em"></div><div class="pl m0">Page 293</div><div class="bar "><svg class="ln" style="left:.8em" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><svg class="ln" style="left:3.6em" viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14"/></svg><svg class="fl m2" style="right:8.4em" viewBox="0 0 24 24"><path d="M7 4h10v16l-5-4-5 4z"/></svg><svg class="fl m1" style="right:6em" viewBox="0 0 24 24"><path d="M7 4h10v16l-5-4-5 4z"/></svg><svg class="fl m0" style="right:3.6em" viewBox="0 0 24 24"><path d="M7 4h10v16l-5-4-5 4z"/></svg><svg class="ln" style="right:.7em" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div></div><div><h2>Three bookmarks</h2><p>Tap red, blue or green on the bar to mark a page. When you are on another page, a coloured button above the bar takes you back.</p></div></section>
+<section class="card"><div class="sc side"><div class="pg"><img alt="" src="pages/001-001-007-b.webp"></div><div class="tip t1" style="left:50%;top:40%"></div><div class="bar dn"><svg class="ln" style="left:.8em" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><svg class="ln" style="left:3.6em" viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14"/></svg><svg class="fl m2" style="right:8.4em" viewBox="0 0 24 24"><path d="M7 4h10v16l-5-4-5 4z"/></svg><svg class="fl m1" style="right:6em" viewBox="0 0 24 24"><path d="M7 4h10v16l-5-4-5 4z"/></svg><svg class="fl m0" style="right:3.6em" viewBox="0 0 24 24"><path d="M7 4h10v16l-5-4-5 4z"/></svg><svg class="ln" style="right:.7em" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div></div><div><h2>See more of the page</h2><p>Tap the page once to hide or show the bar. Turn your phone sideways for larger verses.</p></div></section>
+<section class="card"><div class="sc"><div class="seg"><b>Full Qur’an</b><b>Favourites</b><b>Ruqyah</b></div><div class="rw" style="top:5em"><i class="sw"></i><b>Last read</b></div><div class="rw" style="top:9em"><svg class="fl m0" style="" viewBox="0 0 24 24"><path d="M7 4h10v16l-5-4-5 4z"/></svg><b>Red bookmark</b></div><div class="rw" style="top:13em"><u>32</u><b>As-Sajdah</b><svg class="yes" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></svg></div><div class="rw" style="top:17em"><u>67</u><b>Al-Mulk</b><svg class="" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></svg><svg class="yes lit" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></svg></div><div class="tip t1" style="right:2.6em;left:auto;top:21em;margin-right:-1.2em"></div></div><div><h2>Find your place</h2><p>The menu opens any Surah, Juz or page, your last read and your bookmarks. Tap a heart to keep a Surah in Favourites.</p></div></section>
+<section class="card" data-web><div class="sc ic"><img alt="" src="icon-192.png"></div><div><h2>Read without internet</h2><p>Open your browser’s Share menu and choose Add to Home Screen. Then keep the app open on Wi-Fi until the menu says all 604 pages are saved.</p></div></section>
+</div>
+<footer><div id="dots" aria-hidden="true"></div><button id="tn">Next</button></footer></dialog>
 <p id="say" role="status"></p>
 <div id="dim"></div>
 
@@ -250,6 +297,17 @@ const track=()=>{if(!pages.length)return;
 stage.addEventListener('scroll',track,{passive:true});
 for(const t of['touchstart','wheel','pointerdown'])stage.addEventListener(t,()=>{going=null},{passive:true});
 let hush;const say=t=>{$('say').textContent=t;$('say').className='on';clearTimeout(hush);hush=setTimeout(()=>{$('say').className=''},Math.max(1800,t.length*60))};
+// Tutorial
+if(window.claude)document.querySelector('[data-web]').remove(); // that card is only true on the website
+const cards=[...document.querySelectorAll('.card')],tour=$('tour');let card=-1;$('dots').append(...cards.map(()=>el('i')));
+const turnTo=i=>{if(i===card)return;card=i;cards.forEach((c,k)=>{c.classList.toggle('on',k===i);$('dots').children[k].classList.toggle('on',k===i)});
+  $('tcount').textContent=`${i+1} of ${cards.length}`;$('tn').textContent=i===cards.length-1?'Start reading':'Next'};
+const teach=()=>{if(sheet.open)sheet.close();shut();if(!tour.open)tour.showModal();$('cards').scrollLeft=0;card=-1;turnTo(0);
+  load().then(w=>{$('tmean').textContent=w[lang]['1:1'];$('tmean').lang=lang;$('tmean').dir=lang==='dv'?'rtl':'ltr'}).catch(()=>{})};
+$('cards').addEventListener('scroll',()=>turnTo(Math.max(0,Math.min(cards.length-1,Math.round($('cards').scrollLeft/$('cards').clientWidth)))),{passive:true});
+$('tn').onclick=()=>{if(card===cards.length-1)tour.close();else cards[card+1].scrollIntoView({inline:'center',block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})};
+$('tx').onclick=()=>tour.close();tour.onclose=()=>put('quran-tour',1);$('howto').onclick=()=>teach();
+addEventListener('resize',()=>{if(tour.open)cards[card]?.scrollIntoView({inline:'center',block:'nearest',behavior:'instant'})});
 let menu='full',picking=false;
 const flag=i=>{const g=$('mark').firstElementChild.cloneNode(true);g.classList.add('m'+i);g.setAttribute('role','img');g.setAttribute('aria-label',COLOR[i]+' bookmark');return g};
 const contents=()=>{shut();const L=$('list');L.replaceChildren();let sec,box;
@@ -352,7 +410,7 @@ let gy=null;$('grip').onpointerdown=e=>{gy=e.clientY};addEventListener('pointeru
 addEventListener('pointercancel',()=>{gy=null});
 const done=k=>put(k,1);
 $('hintx').onclick=()=>{$('hint').hidden=true;done('quran-hint-closed')};
-addEventListener('keydown',e=>{if(sheet.open)return;if(e.key==='Escape')shut();
+addEventListener('keydown',e=>{if(sheet.open||tour.open)return;if(e.key==='Escape')shut();
   if(e.key==='ArrowLeft'){e.preventDefault();go(now+1,1)}
   if(e.key==='ArrowRight'){e.preventDefault();go(now-1,1)}
   if(e.key==='Tab')document.body.classList.remove('quiet')});
@@ -518,6 +576,8 @@ for(const b of document.querySelectorAll('[data-area]'))b.onclick=async()=>{cons
 if(outside&&'serviceWorker' in navigator&&document.querySelector('link[rel=manifest]'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 fetch('verses.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
   all=d.flatMap(sec=>[...(sec.about?[{sec,about:sec.about,grade:sec.grade}]:[]),...sec.pages.map((p,i)=>Object.assign(p,{sec,no:i+1}))]);
+  // the tutorial opens by itself only for someone who has never used the app
+  if(!get('quran-tour',0)&&!get('quran-last','')&&!get('quran-last-full',''))teach();
   // always opens in the full Qur’an, at the page last read there
   openFull(+String(get('quran-last-full','full:1')).slice(5)).then(()=>$('msg').remove()).catch(()=>{$('msg').remove();ruqyah()});
   load().catch(()=>{});setTimeout(keep,1500);

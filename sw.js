@@ -1,13 +1,14 @@
 // Keeps the app on the phone. FILES carries a mark per file; when one changes, only that file is downloaded again.
 // The 604 pages (full/c*.json) are kept by the app itself, not here.
 const FILES={
- "./": "15fb0340",
+ "./": "f66890a7",
  "full/index.json": "97a821de",
  "full/en.json": "86bc26c1",
  "full/dv.json": "a05ec725",
  "verses.json": "2b31f7da",
  "meanings.json": "66fc33ef",
  "manifest.webmanifest": "49a61195",
+ "icon-192.png": "5f654a3b",
  "fonts/figtree.woff2": "202cfb54",
  "fonts/muraka.woff2": "d63c70a8",
  "fonts/naskh.woff2": "df20d52e",
