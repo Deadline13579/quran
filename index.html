@@ -258,7 +258,7 @@ Promise.resolve(window.claude?.use?.('downloads')).then(d=>{if(d){downloads=d;$(
 $('save').onclick=async()=>{const p=pages[now],b=$('save');if(b.disabled)return;b.disabled=true;
   let data;try{data=await file(p)}catch{b.disabled=false;sheet.close();say('The image did not load. Check your connection and try again.');return}
   sheet.close();
-  try{await(downloads?x=>downloads.save(x):give)({filename:p.full?`Quran page ${p.n}.png`:`${p.name} ${p.from}-${p.to}.png`,data});say(`${verses(p)}: image ready`)}
+  try{await(downloads?x=>downloads.save(x):give)({filename:p.fav?`${idx.names[p.fav-1]} page ${p.n}.png`:p.full?`Quran page ${p.n}.png`:`${p.name} ${p.from}-${p.to}.png`,data});say(`${verses(p)}: image ready`)}
   catch(e){const c=e?.code;say(c==='declined'?'Image not saved':c==='rate_limited'?'Please wait a moment, then try again':c==='host_unavailable'?'This app cannot save files. Open the reader in a browser to save the image.':'The image could not be saved here')}
   b.disabled=false};
 $('next').onclick=()=>go(now+1,1);$('prev').onclick=()=>go(now-1,1);
@@ -328,17 +328,17 @@ const turn=()=>{const n=sideways();if(n===side)return;side=n;const b=document.bo
 const clock=()=>{const t=new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}).replace(/\s*[AP]\.?M\.?/i,'');for(const e of document.querySelectorAll('.time'))e.textContent=t};
 setInterval(clock,5000);
 const fit=()=>{const SW=stage.clientWidth,SH=stage.clientHeight,tilt=sideways();pages.forEach((p,i)=>{const s=stage.children[i];if(!s.firstChild)return; // full Qur’an pages far away are empty
-  const full=Math.min(SW,680),c=s.querySelector('.crop'),trim=p.trim??TRIM;
-  const extra=p.full?30:s.querySelector('.why')?.offsetHeight||0,natural=c?full*p.h/p.w:s.querySelector('.about,.end').offsetHeight;
+  const full=Math.min(SW,680),c=s.querySelector('.crop'),trim=p.trim??TRIM,c1=p.c1||0,c2=p.c2||0,H=p.tallest||p.h; // all pages of a favourite keep one letter size
+  const extra=p.full?30:s.querySelector('.why')?.offsetHeight||0,natural=c?full*H/p.w:s.querySelector('.about,.end').offsetHeight;
   const tall=!!p.full||natural+extra>SH-100;s.classList.toggle('tall',tall);s.classList.remove('long');if(!c){s.classList.toggle('long',tilt);return}
   let width=full,cut=0;
   if(tilt){s.classList.add('long','tall');cut=Math.min(64,trim);
     // the verses cover 85% of the whole screen; the Claude app already keeps a strip free on each side
     width=Math.min(SW,Math.round(.898*Math.max(screen.width,screen.height,SW)))}
   else if(tall){const room=SH-80-extra,k=full/p.w;cut=Math.max(0,Math.min(trim,(natural-room)/2/k));
-    if((p.h-2*cut)*k>room+.5)width=room*p.w/(p.h-2*trim)}
+    if((H-2*cut)*k>room+.5)width=room*p.w/(H-2*trim)}
   width=Math.floor(width*2)/2;const k=width/p.w;s.querySelector('.head').style.width=width*.944+'px';
-  c.style.width=width+'px';c.firstChild.style.marginBlock=-cut*k+'px';
+  c.style.width=width+'px';c.style.paddingTop=tilt&&c1?'16px':'';c.firstChild.style.marginBlock=`${-(cut+c1)*k}px ${-(cut+c2)*k}px`;
   const b=s.querySelector('.rib'),z=s.querySelector('.juz');b.style.right=(s.clientWidth-width*.944)/2+(z?z.offsetWidth-0+(tilt?14:9):0)+'px';
   // Ruqyah pages have no line above the verses: on the longest ones the ribbon hangs in the side margin
   const free=p.full||tilt?99:c.offsetTop+(110-cut)*k-3,slimrib=free<34;b.style.height=slimrib?'26px':'';b.style.width=slimrib?'12px':'';if(slimrib)b.style.right='3px'})};
@@ -409,6 +409,8 @@ const keep=async()=>{if(keeping)return;keeping=true;try{await index();if(!await 
 addEventListener('online',keep);document.addEventListener('visibilitychange',()=>{if(!document.hidden)keep()});
 const title=n=>{const[a,b]=idx.on[n-1];return a===b?idx.names[a-1]:`${idx.names[a-1]} – ${idx.names[b-1]}`};
 const juzOf=n=>idx.juz.findLastIndex(j=>j[0]<=n)+1;
+// [rows hidden above, rows hidden below] on the first and last page of each Surah
+const CUT=[[0,0],[0,0],[0,0],[0,1563],[805,0],[0,0],[0,0],[0,0],[0,0],[0,1410],[958,1104],[1264,0],[0,2022],[346,0],[0,1410],[958,0],[0,951],[1417,0],[0,1716],[652,0],[0,0],[0,0],[0,0],[0,798],[1570,0],[0,0],[0,1257],[1111,1257],[1111,951],[1417,0],[0,0],[0,0],[0,0],[0,1257],[1111,1869],[499,0],[0,0],[0,1869],[499,2022],[346,0],[0,0],[0,1716],[652,0],[0,0],[0,1410],[958,0],[0,0],[0,1410],[958,0],[0,645],[1723,1257],[1111,0],[0,951],[1417,1716],[652,1410],[958,798],[1570,0],[0,1410],[958,0],[0,1410],[958,0],[0,1410],[958,0],[0,0],[0,0],[0,0],[0,1563],[805,951],[1417,1104],[1264,1716],[652,0],[0,0],[0,1257],[1111,1563],[805,951],[1417,1410],[958,0],[0,1257],[1111,0],[0,2175],[193,0],[0,645],[1748,2022],[346,2175],[193,0],[0,951],[1442,1716],[652,2022],[346,1563],[805,2200],[193,798],[1595,1588],[805,492],[1901,2047],[346,1104],[1289,1894],[499,1104],[1289,1588],[805,645],[1748,1894],[499,798],[1595,0],[0,1741],[677,798],[1620,0],[0,1588],[830,645],[1773,0],[0,1588],[830,798],[1620,0],[0,1741],[677,951],[1467,0]];
 const leafOf=(n,more)=>({sec:FULL,full:true,n,w:1284,h:idx.h[n-1],r:[],name:title(n),juz:juzOf(n),trim:n<3?80:0,...more});
 const clear=()=>{for(const s of stage.children)if(s.url)URL.revokeObjectURL(s.url)};
 // ---- Favourites: whole Surahs the reader has chosen. Swiping stays inside the open Surah
@@ -417,7 +419,10 @@ const hold=(n,on)=>{favs=[...new Set(on?[...favs,n]:favs.filter(x=>x!==n))].sort
 const openFav=async(f,n)=>{await index();const list=idx.on.flatMap(([a,b],i)=>f>=a&&f<=b?[i+1]:[]);if(!list.includes(n))n=list[0];
   await Promise.race([page(n).catch(()=>{}),new Promise(y=>setTimeout(y,8000))]);
   area='fav';marks=get('quran-marks-fav',[]).slice(-1).filter(m=>+m.split(':')[1]===f||favs.includes(+m.split(':')[1]));clear();
-  const sec={id:'fav',title:idx.names[f-1]};pages=[...list.map(n=>leafOf(n,{sec,fav:f})),{sec,fav:f,end:true}];
+  const sec={id:'fav',title:idx.names[f-1]};const part=list.map((n,i)=>({c1:i?0:CUT[f-1][0],c2:i<list.length-1?0:CUT[f-1][1]})),tallest=Math.max(...list.map((n,i)=>idx.h[n-1]-part[i].c1-part[i].c2));
+  // a Juz that begins with a later Surah on the same page is not this Surah's Juz
+  const juz=n=>idx.juz.findLastIndex(([q,a])=>q<n||q===n&&+a.split(':')[0]<=f)+1;
+  pages=[...list.map((n,i)=>leafOf(n,{sec,fav:f,name:idx.names[f-1],juz:juz(n),tallest,...part[i]})),{sec,fav:f,end:true}];
   stage.replaceChildren(...pages.map(p=>{if(!p.end){const s=el('section','page fullp tall');s.style.background='#fffbf7';return s}
     const s=el('section','page'),v=el('div','view'),a=el('div','end'),i=favs.findIndex(x=>x>f),nx=i<0?favs[0]??f:favs[i],b=el('button','',nx===f?'Read it again':`Open ${idx.names[nx-1]}`);a.dir='ltr';
     b.onclick=e=>{e.stopPropagation();const j=favs.findIndex(x=>x>f);openFav(j<0?favs[0]??f:favs[j])};
@@ -440,11 +445,11 @@ const build=(p,s)=>{const v=el('div','view'),h=el('div','head'),f=el('div','leaf
   h.append(el('span','',p.name),el('span','time'),el('span','juz',`Juz ${p.juz}`));m.width=p.w;m.height=p.h;m.draggable=false;m.alt='';m.style.visibility='hidden';
   f.append(m);c.append(f);v.append(el('div','rib'),h,c,el('div','numl',p.n));s.classList.toggle('marked',marks.includes(id(p)));s.append(v,el('div','num',p.n));
   m.decoding='sync';
-  s.ready=page(p.n).then(async x=>{p.r=x.r;if(!v.isConnected)return;m.alt=`Qur’an page ${p.n}, ${p.name}`;s.url=URL.createObjectURL(new Blob([x.b],{type:'image/webp'}));m.src=s.url;await m.decode().catch(()=>{});m.style.visibility=''})
+  s.ready=page(p.n).then(async x=>{p.r=p.fav?x.r.filter(([k])=>+k.split(':')[k.startsWith('0:')?1:0]===p.fav):x.r;if(!v.isConnected)return;m.alt=`Qur’an page ${p.n}, ${p.name}`;s.url=URL.createObjectURL(new Blob([x.b],{type:'image/webp'}));m.src=s.url;await m.decode().catch(()=>{});m.style.visibility=''})
     .catch(()=>{if(v.isConnected)s.replaceChildren(Object.assign(el('p','',`Page ${p.n} did not load. Check your connection, then open the page again.`),{dir:'ltr',style:'margin:auto;padding:24px;text-align:center'}))})};
 // Saving a full page: the same picture as a PNG
 const picture=async p=>{const x=await page(p.n),m=new Image(),u=URL.createObjectURL(new Blob([x.b],{type:'image/webp'}));m.src=u;await m.decode();
-  const c=el('canvas');c.width=m.naturalWidth;c.height=m.naturalHeight;c.getContext('2d').drawImage(m,0,0);URL.revokeObjectURL(u);return new Promise((y,n)=>c.toBlob(b=>b?y(b):n(0),'image/png'))};
+  const c=el('canvas');const c1=p.c1||0,c2=p.c2||0,a=c1?24:0,z=c2?24:0;c.width=m.naturalWidth;c.height=m.naturalHeight-c1-c2+a+z;const g=c.getContext('2d');g.fillStyle='#fffbf7';g.fillRect(0,0,c.width,c.height);g.drawImage(m,0,c1,c.width,m.naturalHeight-c1-c2,0,a,c.width,m.naturalHeight-c1-c2);URL.revokeObjectURL(u);return new Promise((y,n)=>c.toBlob(b=>b?y(b):n(0),'image/png'))};
 const heart=n=>{const b=el('button','fav'),set=()=>{const on=favs.includes(n);b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?`Remove ${idx.names[n-1]} from Favourites`:`Add ${idx.names[n-1]} to Favourites`)};
   b.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></svg>';b.onclick=()=>{hold(n,!favs.includes(n));set()};set();return b};
 const surahRow=(n,here,tap)=>{const l=el('div','line'),r=el('button','row'),t=el('b','',idx.names[n-1]);t.append(el('small','',`${idx.count[n-1]} verses`));r.append(el('u','',n),t,el('i','',`Page ${idx.start[n-1]}`));if(n===here)r.setAttribute('aria-current','page');
