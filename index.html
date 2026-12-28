@@ -27,9 +27,9 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 #say.on{opacity:1}
 #hop{position:fixed;right:12px;left:12px;bottom:69px;z-index:2;display:flex;justify-content:flex-end;gap:6px;pointer-events:none}#hop button{pointer-events:auto;position:relative;z-index:0;flex:0 1 auto;min-width:0;min-height:36px;height:36px;display:flex;align-items:center;gap:4px;padding:0 11px 0 7px;color:#fff;font-size:14px;font-weight:600;white-space:nowrap}#hop button[hidden]{display:none}#hop span{overflow:hidden;text-overflow:ellipsis}#hop button::before{content:"";position:absolute;inset:2px 0 4px;z-index:-1;border-radius:10px;background:var(--c)}#hop svg{width:15px;flex:none;margin:0;fill:currentColor}
 @media(min-width:504px){#hop{right:calc(50% - 240px);left:calc(50% - 240px)}}
-body:not(.slim) #hop{bottom:87px}#hop[hidden],.quiet #hop,.reading #hop{display:none}#hint:not([hidden])~#hop{bottom:150px}body:not(.slim) #hint:not([hidden])~#hop{bottom:164px}
-#hop:not([hidden])~#say{bottom:158px}#hint:not([hidden])~#hop:not([hidden])~#say{bottom:218px}
-#hint{position:fixed;left:12px;right:12px;bottom:84px;z-index:3;max-width:480px;margin:auto;display:flex;align-items:center;gap:4px;padding:4px 4px 4px 16px;border-radius:14px;background:var(--ink);color:#fffbf6}#hint[hidden],.reading #hint{display:none}#hint span{flex:1}#hint button{flex:none}body:not(.slim) #hint{bottom:98px}#hint:not([hidden])~#say{bottom:154px}
+body:not(.slim) #hop{bottom:87px}#hop[hidden],.quiet #hop,.reading #hop{display:none}#hint:not([hidden])~#hop{bottom:172px}body:not(.slim) #hint:not([hidden])~#hop{bottom:186px}
+#hop:not([hidden])~#say{bottom:158px}#hint:not([hidden])~#hop:not([hidden])~#say{bottom:228px}
+#hint{position:fixed;left:12px;right:12px;bottom:84px;z-index:3;max-width:480px;margin:auto;display:flex;align-items:center;gap:4px;padding:4px 4px 4px 16px;border-radius:14px;background:var(--ink);color:#fffbf6}#hint[hidden],.reading #hint{display:none}#hint span{flex:1}#hint button{flex:none}body:not(.slim) #hint{bottom:98px}#hint:not([hidden])~#say{bottom:178px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <style>@font-face{font-family:Figtree;src:url(fonts/figtree.woff2);font-weight:300 900;font-display:swap}</style>
@@ -77,6 +77,9 @@ body{height:calc(100% - var(--hid,0px))}#bar,#hint,#hop,#say,#tr{margin-bottom:v
 .crop{flex:none;width:min(100%,680px);margin-inline:auto;overflow:hidden}
 .leaf{position:relative;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .leaf img{width:100%!important;-webkit-touch-callout:none;-webkit-user-drag:none}
+.leaf s{position:absolute;background:#ffe486;mix-blend-mode:multiply;border-radius:7px;pointer-events:none;animation:lr .35s ease-out}@keyframes lr{from{opacity:0;transform:scaleX(.96)}}
+#stage,.view{touch-action:manipulation}
+#places .row small{color:var(--gold)}#places .sw{display:block;width:24px;height:12px;border-radius:4px;background:#ffe486;border:1px solid #d9b84a}#places:not(:empty){border-top:1px solid var(--tan)}
 .leaf i{position:absolute;background:#ecd2ab;mix-blend-mode:multiply;border-radius:6px;pointer-events:none}
 .reading .page .view{height:calc(100% - var(--ph))}
 /* width sets the size, height follows, so the script is never stretched */
@@ -172,6 +175,7 @@ details[open]>summary::after{transform:rotate(-135deg)}summary:focus-visible{out
 <div class="pick" id="area" role="group" aria-label="Area"><button data-area="full">Full Qur’an</button><button data-area="fav">Favourites</button><button data-area="ruq">Ruqyah</button></div>
 <div id="tabs" role="group" aria-label="Find a page" hidden><button data-tab="surah">Surah</button><button data-tab="juz">Juz</button><button data-tab="page">Page</button><button data-tab="set">Settings</button></div>
 <p id="kept" role="status" hidden></p>
+<div id="places"></div>
 <div id="set">
 <h2 id="th">Theme</h2>
 <div class="pick" role="group" aria-labelledby="th">
@@ -183,7 +187,7 @@ details[open]>summary::after{transform:rotate(-135deg)}summary:focus-visible{out
 <button id="save" hidden><svg viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19h14"/></svg><span><b>Save this page as an image</b><small></small></span></button>
 </div>
 <div id="list"></div></dialog>
-<div id="hint" role="note" hidden><span>Hold a verse to read its meaning. Tap the page to hide the bar.</span><button id="hintx" aria-label="Close this message"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div id="hint" role="note" hidden><span>Hold a verse to read its meaning. Tap it twice to mark it as last read. Tap the page to hide the bar.</span><button id="hintx" aria-label="Close this message"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <div id="hop" hidden><button class="m2"><svg viewBox="0 0 24 24"><path d="M7 4h10v16l-5-4-5 4z"/></svg><span></span></button><button class="m1"><svg viewBox="0 0 24 24"><path d="M7 4h10v16l-5-4-5 4z"/></svg><span></span></button><button class="m0"><svg viewBox="0 0 24 24"><path d="M7 4h10v16l-5-4-5 4z"/></svg><span></span></button></div>
 <p id="say" role="status"></p>
 <div id="dim"></div>
@@ -203,6 +207,12 @@ let area='ruq',tab='surah',idx=null,idxp=null;
 let all=[],pages=[],now=0,marks=[];
 // marks: the page of the red, the blue and the green bookmark, or null
 const COLOR=['Red','Blue','Green'],slots=(key,ok=()=>true)=>{const a=get(key,[]);return[0,1,2].map(i=>a?.[i]&&ok(a[i])?a[i]:null)};
+// rd: the last read verse of the open area, as {p: page id, v: verse}, or null
+let rd=null;const readOf=(a,ok)=>{const x=get('quran-read-'+a,null);return x&&typeof x.p==='string'&&ok(x.p)?x:null};
+const verseName=(p,v)=>p.full?`${idx.names[v.split(':')[0]-1]} ${v.split(':')[1]}`:`${p.name} ${v}`;
+const same=p=>rd&&(p.full?p.fav?rd.p.startsWith(`fav:${p.fav}:`):true:id(p)===rd.p); // a verse that runs on to the next page is marked on both
+const glow=(s,p)=>{const f=s?.querySelector('.leaf');if(!f)return;for(const x of f.querySelectorAll('s'))x.remove();if(!same(p))return;
+  for(const[k,x,y,w,h]of p.r)if(k===rd.v){const m=el('s');m.style.cssText=`left:${x/p.w*100}%;top:${y/p.h*100}%;width:${w/p.w*100}%;height:${h/p.h*100}%`;f.append(m)}};
 const ribs=()=>[0,1,2].map(i=>el('div','rib m'+i)),tie=(s,p)=>{const k=id(p);marks.forEach((m,i)=>s.classList.toggle('k'+i,m===k))},MK=['mark','mark1','mark2'];
 const id=p=>p.fav?`fav:${p.fav}:${p.n||'end'}`:p.full?`full:${p.n}`:(p.sec.id==='mine'?'':p.sec.id+':')+(p.about?'about':`${p.surah}-${p.from}-${p.to}`);
 const verses=p=>p.full?`Page ${p.n}`:p.about?'About the evidence':p.from===p.to?`Verse ${p.from}`:`Verses ${p.from}–${p.to}`;
@@ -214,7 +224,8 @@ const go=(i,smooth)=>{const s=stage.children[i];if(!s)return;
   shut();going=i;now=i;show();
   s.scrollIntoView({inline:'center',block:'nearest',behavior:smooth&&!matchMedia('(prefers-reduced-motion:reduce)').matches?'smooth':'instant'})};
 // Buttons above the bar: one for each bookmark of this area that is on another page
-const spot=i=>{const m=marks[i];if(!m)return null;
+const spot=i=>place(marks[i]);
+const place=m=>{if(!m)return null;
   if(area==='full'){const n=+m.slice(5);return{text:`Page ${n}`,brief:n,go:()=>jump(n)}}
   if(area==='fav'){const[,f,n]=m.split(':').map(Number);return{text:`${idx.names[f-1]}, page ${n}`,brief:idx.names[f-1],go:()=>f===pages[now].fav?hopTo(pages.findIndex(p=>p.n===n)):openFav(f,n)}}
   const p=all.find(p=>id(p)===m);return p&&{text:p.about?'About the evidence':`${p.name} ${p.from===p.to?p.from:p.from+'–'+p.to}`,go:()=>p.sec===pages[now].sec?go(pages.indexOf(p)):openAt(p)}};
@@ -245,7 +256,7 @@ const contents=()=>{shut();const L=$('list');L.replaceChildren();let sec,box;
   for(const b of document.querySelectorAll('[data-area]'))b.setAttribute('aria-pressed',b.dataset.area===menu);
   if(menu==='fav'&&tab!=='set')tab='surah';for(const b of document.querySelectorAll('[data-tab]'))b.hidden=menu==='fav'&&/juz|page/.test(b.dataset.tab);
   $('tabs').hidden=menu==='ruq';$('set').hidden=menu!=='ruq'&&tab!=='set';
-  kept();if(menu==='full')finder();else if(menu==='fav')favourites();
+  kept();places();if(menu==='full')finder();else if(menu==='fav')favourites();
   else
   all.forEach(p=>{
     if(p.sec!==sec){sec=p.sec;box=el('details');box.open=sec===pages[now].sec;box.append(el('summary','',sec.title));L.append(box)}
@@ -318,7 +329,25 @@ stage.addEventListener('pointermove',e=>{if(Math.hypot(e.clientX-px,e.clientY-py
 for(const t of['pointerup','pointercancel'])addEventListener(t,()=>clearTimeout(timer));
 stage.addEventListener('scroll',()=>clearTimeout(timer),{passive:true,capture:true});
 stage.addEventListener('contextmenu',e=>{if(e.target.closest('.leaf'))e.preventDefault()});
-stage.onclick=()=>{if(held){held=false;return}if(at){shut();return}document.body.classList.toggle('quiet')};
+// One tap on a verse waits a moment, in case it is the first of two
+const under=(x,y)=>{const p=pages[now],b=stage.children[now]?.querySelector('.leaf')?.getBoundingClientRect();if(!b||!p?.r)return null;
+  const X=(x-b.left)/b.width*p.w,Y=(y-b.top)/b.height*p.h,q=p.r.find(([,l,t,w,h])=>X>=l&&X<=l+w&&Y>=t&&Y<=t+h);return q&&!(p.full?q[0].startsWith('0:'):!q[0])?q[0]:null};
+let one=0,first=null;
+stage.onclick=e=>{if(held){held=false;return}if(at){shut();return}
+  const v=e.target.closest('.leaf')?under(e.clientX,e.clientY):null;
+  if(one){clearTimeout(one);one=0;if(first.now===now&&Math.hypot(e.clientX-first.x,e.clientY-first.y)<45&&(v||first.v)){markRead(first.v??v);return}}
+  if(!v){document.body.classList.toggle('quiet');return}
+  first={v,x:e.clientX,y:e.clientY,now};one=setTimeout(()=>{one=0;document.body.classList.toggle('quiet')},280)};
+const markRead=v=>{const p=pages[now],k=id(p),had=rd&&rd.v===v&&same(p);rd=had?null:{p:k,v};put('quran-read-'+area,rd);
+  pages.forEach((q,i)=>{if(!q.end)glow(stage.children[i],q)});say(had?'Last read removed':`Last read: ${verseName(p,v)}`)};
+// The places kept in the area shown in the menu: its last read verse, then its bookmarks
+const places=()=>{const L=$('places');L.replaceChildren();if(menu!==area||picking||menu!=='ruq'&&tab==='set')return;
+  const add=(icon,name,m,sub,then)=>{const q=place(m);if(!q)return;const n=area==='ruq'?0:+m.split(':').pop(),r=el('button','row'),t=el('b','',name);t.append(el('small','',sub??(area==='full'?title(n):area==='fav'?idx.names[m.split(':')[1]-1]:q.text)));
+    const u=el('u');u.append(icon);r.append(u,t);if(n)r.append(el('i','',`Page ${n}`));r.onclick=async()=>{r.classList.add('wait');await q.go();if(sheet.open)sheet.close();then?.()};L.append(r)};
+  if(rd){const p=area==='ruq'?all.find(p=>id(p)===rd.p):{full:true};if(p)add(el('span','sw'),'Last read',rd.p,verseName(p,rd.v),()=>{
+    // tilted, the page is longer than the screen: bring the verse into view
+    const v=stage.children[now].querySelector('.view'),m=v?.querySelector('s');if(m){const a=m.getBoundingClientRect(),b=v.getBoundingClientRect();if(a.bottom>b.bottom||a.top<b.top)v.scrollTop+=a.top-b.top-40}})}
+  marks.forEach((m,i)=>add(flag(i),COLOR[i]+' bookmark',m))};
 let gy=null;$('grip').onpointerdown=e=>{gy=e.clientY};addEventListener('pointerup',e=>{if(gy!==null&&e.clientY-gy>40)shut();gy=null});
 addEventListener('pointercancel',()=>{gy=null});
 const done=k=>put(k,1);
@@ -360,7 +389,7 @@ vv?.addEventListener('resize',room);addEventListener('orientationchange',()=>set
 let w=innerWidth;addEventListener('resize',()=>{if(!pages.length)return;shut();turn();fit();if(innerWidth!==w){w=innerWidth;go(now)}else show()});
 // Fill the swipe area with one collection only, at the given page
 const openAt=start=>{
-  if(area!=='ruq'){area='ruq';marks=slots('quran-marks',m=>all.some(p=>id(p)===m))}
+  if(area!=='ruq'){area='ruq';marks=slots('quran-marks',m=>all.some(p=>id(p)===m));rd=readOf('ruq',m=>all.some(p=>id(p)===m))}
   pages=[...all.filter(p=>p.sec===start.sec),{sec:start.sec,end:true}]; // the last one is the end page, with the button to the next collection
   const last=pages.indexOf(start);stage.replaceChildren();
   pages.forEach((p,i)=>{const s=el('section','page'),v=el('div','view');
@@ -372,7 +401,7 @@ const openAt=start=>{
     s.style.background=p.paper;m.width=p.w;m.height=p.h;m.alt=`Surah ${p.name}, ${verses(p).toLowerCase()}`;
     m.decoding='sync';m.src='pages/'+p.image;
     m.onerror=()=>s.replaceChildren(Object.assign(el('p','',`${verses(p)} did not load. Check your connection and reopen the app.`),{dir:'ltr',style:'margin:auto;padding:24px'}));
-    v.append(...ribs());tie(s,p);const h=el('div','head');h.dir='ltr';h.append(el('span','',p.name),el('span','time'));v.append(h);const f=el('div','leaf');m.draggable=false;f.append(m);const c=el('div','crop');c.append(f);v.append(c);if(p.note){const w=el('div','why note',p.note);w.dir='ltr';v.append(w)}if(p.why){const w=el('div','why');w.dir='ltr';w.append(tag(p.grade),el('p','',p.why));v.append(w)}s.append(v);stage.append(s)});
+    v.append(...ribs());tie(s,p);const h=el('div','head');h.dir='ltr';h.append(el('span','',p.name),el('span','time'));v.append(h);const f=el('div','leaf');m.draggable=false;f.append(m);const c=el('div','crop');c.append(f);v.append(c);if(p.note){const w=el('div','why note',p.note);w.dir='ltr';v.append(w)}if(p.why){const w=el('div','why');w.dir='ltr';w.append(tag(p.grade),el('p','',p.why));v.append(w)}s.append(v);stage.append(s);glow(s,p)});
   clock();turn();fit();go(last)};
 const ruqyah=()=>openAt(all.find(p=>id(p)===get('quran-last-ruq',get('quran-last','')))||all[0]);
 
@@ -428,7 +457,7 @@ let favs=get('quran-favs',[]);favs=Array.isArray(favs)?favs.filter(n=>Number.isI
 const hold=(n,on)=>{favs=[...new Set(on?[...favs,n]:favs.filter(x=>x!==n))].sort((a,b)=>a-b);put('quran-favs',favs)};
 const openFav=async(f,n)=>{await index();const list=idx.on.flatMap(([a,b],i)=>f>=a&&f<=b?[i+1]:[]);if(!list.includes(n))n=list[0];
   await Promise.race([page(n).catch(()=>{}),new Promise(y=>setTimeout(y,8000))]);
-  area='fav';marks=slots('quran-marks-fav',m=>+m.split(':')[1]===f||favs.includes(+m.split(':')[1]));clear();
+  area='fav';marks=slots('quran-marks-fav',m=>+m.split(':')[1]===f||favs.includes(+m.split(':')[1]));rd=readOf('fav',m=>+m.split(':')[1]===f||favs.includes(+m.split(':')[1]));clear();
   const sec={id:'fav',title:idx.names[f-1]};const part=list.map((n,i)=>({c1:i?0:CUT[f-1][0],c2:i<list.length-1?0:CUT[f-1][1]})),tallest=Math.max(...list.map((n,i)=>idx.h[n-1]-part[i].c1-part[i].c2));
   // a Juz that begins with a later Surah on the same page is not this Surah's Juz
   const juz=n=>idx.juz.findLastIndex(([q,a])=>q<n||q===n&&+a.split(':')[0]<=f)+1;
@@ -439,7 +468,7 @@ const openFav=async(f,n)=>{await index();const list=idx.on.flatMap(([a,b],i)=>f>
     a.append(el('p','',`You have reached the end of ${idx.names[f-1]}.`),el('p','to',nx===f?'Start again with':i<0?'This is your last favourite. Start again with':'Next favourite'),el('h2','',idx.names[nx-1]),b);v.append(a);s.append(v);return s}));
   turn();go(list.indexOf(n));await Promise.race([stage.children[now].ready,new Promise(y=>setTimeout(y,3000))])};
 const hopTo=async i=>{const s=stage.children[i];if(!s)return;if(!s.firstChild){build(pages[i],s);clock();fit()}await Promise.race([s.ready,new Promise(y=>setTimeout(y,8000))]);go(i)};
-const openFull=async n=>{await index();area='full';marks=slots('quran-marks-full');
+const openFull=async n=>{await index();area='full';marks=slots('quran-marks-full');rd=readOf('full',()=>true);
   pages=idx.h.map((h,i)=>leafOf(i+1));clear();
   stage.replaceChildren(...pages.map(()=>{const s=el('section','page fullp tall');s.style.background='#fffbf7';return s}));
   turn();go(Math.min(604,Math.max(1,n||1))-1);word(pages[now],'2:1').catch(()=>{})};
@@ -455,7 +484,7 @@ const build=(p,s)=>{const v=el('div','view'),h=el('div','head'),f=el('div','leaf
   h.append(el('span','',p.name),el('span','time'),el('span','juz',`Juz ${p.juz}`));m.width=p.w;m.height=p.h;m.draggable=false;m.alt='';m.style.visibility='hidden';
   f.append(m);c.append(f);v.append(...ribs(),h,c,el('div','numl',p.n));tie(s,p);s.append(v,el('div','num',p.n));
   m.decoding='sync';
-  s.ready=page(p.n).then(async x=>{p.r=p.fav?x.r.filter(([k])=>+k.split(':')[k.startsWith('0:')?1:0]===p.fav):x.r;if(!v.isConnected)return;m.alt=`Qur’an page ${p.n}, ${p.name}`;s.url=URL.createObjectURL(new Blob([x.b],{type:'image/webp'}));m.src=s.url;await m.decode().catch(()=>{});m.style.visibility=''})
+  s.ready=page(p.n).then(async x=>{p.r=p.fav?x.r.filter(([k])=>+k.split(':')[k.startsWith('0:')?1:0]===p.fav):x.r;if(!v.isConnected)return;glow(s,p);m.alt=`Qur’an page ${p.n}, ${p.name}`;s.url=URL.createObjectURL(new Blob([x.b],{type:'image/webp'}));m.src=s.url;await m.decode().catch(()=>{});m.style.visibility=''})
     .catch(()=>{if(v.isConnected)s.replaceChildren(Object.assign(el('p','',`Page ${p.n} did not load. Check your connection, then open the page again.`),{dir:'ltr',style:'margin:auto;padding:24px;text-align:center'}))})};
 // Saving a full page: the same picture as a PNG
 const picture=async p=>{const x=await page(p.n),m=new Image(),u=URL.createObjectURL(new Blob([x.b],{type:'image/webp'}));m.src=u;await m.decode();
@@ -476,7 +505,6 @@ const plain=t=>t.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g,'');
 const finder=()=>{const L=$('list'),to=async(n,r)=>{r?.classList.add('wait');await jump(n);if(sheet.open)sheet.close()},cur=pages[now].n;
   for(const b of document.querySelectorAll('[data-tab]'))b.setAttribute('aria-pressed',b.dataset.tab===tab);
   const row=(a,b,c,n,on)=>{const r=el('button','row'),t=el('b','',b);if(c)t.append(el('small','',c));r.append(el('u','',a),t,el('i','',`Page ${n}`));if(on)r.setAttribute('aria-current','page');r.onpointerdown=()=>{page(n).catch(()=>{})};r.onclick=()=>to(n,r);return r};
-  if(tab!=='set')marks.forEach((m,i)=>{if(!m)return;const n=+m.slice(5),r=row('',`${COLOR[i]} bookmark: page ${n}`,title(n),n);r.firstChild.replaceChildren(flag(i));L.append(r)});
   if(tab==='surah')surahFind(idx.on[cur-1][0],(n,r)=>to(idx.start[n-1],r));
   if(tab==='juz')idx.juz.forEach(([n,a],i)=>L.append(row(i+1,`Juz ${i+1}`,`${idx.names[a.split(':')[0]-1]} ${a.split(':')[1]}`,n,i+1===pages[now].juz)));
   if(tab==='page'){const q=el('input'),b=el('button','','Open'),w=el('form','find'),e=el('p','none',`Type a page from 1 to 604. You are on page ${cur}.`);q.type='text';q.inputMode='numeric';q.id='pg';q.placeholder='Page number';q.setAttribute('aria-label','Page number');q.autocomplete='off';
