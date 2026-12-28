@@ -120,8 +120,9 @@ dialog{border:0;padding:0;margin:auto auto 0;width:min(100%,560px);max-width:non
 #tour{position:fixed;inset:0;width:100%;height:calc(100% - var(--hid,0px));max-width:none;max-height:none;margin:0;border-radius:0;overflow:hidden}
 #tour[open]{display:flex;flex-direction:column}
 #tour header{flex:none;padding:8px 8px 0 20px;font-size:15px;color:var(--gold);font-weight:600}
-#cards{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}#cards::-webkit-scrollbar{display:none}#cards:focus{outline:0}
-.card{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:min(22px,2.6vh);padding:4px 28px;text-align:center}
+#tour::backdrop{background:var(--paper)}#cards{flex:1;min-height:0;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none}#cards:focus{outline:0}#cards img{-webkit-user-drag:none;-webkit-touch-callout:none;pointer-events:none}
+#reel{display:flex;height:100%;will-change:transform;transition:transform .32s cubic-bezier(.2,.75,.25,1)}#reel.drag{transition:none}
+.card{flex:0 0 100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:min(22px,2.6vh);padding:4px 28px;text-align:center}
 .card h2{margin:0;font-size:25px;line-height:1.15;color:var(--ink);padding:0}.card p{margin:8px auto 0;max-width:21em;font-size:17px;line-height:1.45}
 #tour footer{flex:none;display:flex;flex-direction:column;align-items:center;gap:14px;padding:10px 20px 26px}
 #dots{display:flex;gap:7px}#dots i{width:7px;height:7px;border-radius:4px;background:var(--line);transition:width .2s,background .2s}#dots i.on{width:20px;background:var(--gold)}
@@ -225,7 +226,7 @@ details[open]>summary::after{transform:rotate(-135deg)}summary:focus-visible{out
 <div id="hint" role="note" hidden><span>Hold a verse to read its meaning. Tap it twice to mark it as last read. Tap the page to hide the bar.</span><button id="hintx" aria-label="Close this message"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <div id="hop" hidden><button class="m2"><svg viewBox="0 0 24 24"><path d="M7 4h10v16l-5-4-5 4z"/></svg><span></span></button><button class="m1"><svg viewBox="0 0 24 24"><path d="M7 4h10v16l-5-4-5 4z"/></svg><span></span></button><button class="m0"><svg viewBox="0 0 24 24"><path d="M7 4h10v16l-5-4-5 4z"/></svg><span></span></button></div>
 <dialog id="tour" aria-label="Tutorial"><header><span id="tcount"></span><button id="tx" aria-label="Close tutorial"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
-<div id="cards" tabindex="-1" autofocus>
+<div id="cards" tabindex="-1" autofocus><div id="reel">
 <section class="card"><div class="sc ic"><img alt="" src="icon-192.png"></div><div><h2>Welcome</h2><p>Swipe left to see how the app works.</p></div></section>
 <section class="card"><div class="sc"><div class="mv" style="inset:0"><div class="pg"><img alt="" src="pages/001-001-007-b.webp"></div><div class="pg" style="left:-100%"><img alt="" src="pages/002-001-005.webp"></div></div><div class="tip fg" style="left:50%;top:80%"></div></div><div><h2>Turn the page</h2><p>Swipe right for the next page, as in a printed mushaf. Swipe left to go back.</p></div></section>
 <section class="card"><div class="sc"><div class="pg"><img alt="" src="pages/001-001-007-b.webp"><i class="hl lit" style="--h:#ecd2ab;left:17.60%;top:31.93%;width:65.03%;height:10.42%"></i></div><div class="tip ho" style="left:52%;top:34%"></div><div class="pan up"><b>Al-Fatihah 1</b><span id="tmean"></span></div></div><div><h2>Read the meaning</h2><p>Press and hold a verse. Its meaning opens in English or Dhivehi.</p></div></section>
@@ -234,7 +235,7 @@ details[open]>summary::after{transform:rotate(-135deg)}summary:focus-visible{out
 <section class="card"><div class="sc side"><div class="pg"><img alt="" src="pages/001-001-007-b.webp"></div><div class="tip t1" style="left:50%;top:40%"></div><div class="bar dn"><svg class="ln" style="left:.8em" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><svg class="ln" style="left:3.6em" viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14"/></svg><svg class="fl m2" style="right:8.4em" viewBox="0 0 24 24"><path d="M7 4h10v16l-5-4-5 4z"/></svg><svg class="fl m1" style="right:6em" viewBox="0 0 24 24"><path d="M7 4h10v16l-5-4-5 4z"/></svg><svg class="fl m0" style="right:3.6em" viewBox="0 0 24 24"><path d="M7 4h10v16l-5-4-5 4z"/></svg><svg class="ln" style="right:.7em" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div></div><div><h2>See more of the page</h2><p>Tap the page once to hide or show the bar. Turn your phone sideways for larger verses.</p></div></section>
 <section class="card"><div class="sc"><div class="seg"><b>Full Qur’an</b><b>Favourites</b><b>Ruqyah</b></div><div class="rw" style="top:5em"><i class="sw"></i><b>Last read</b></div><div class="rw" style="top:9em"><svg class="fl m0" style="" viewBox="0 0 24 24"><path d="M7 4h10v16l-5-4-5 4z"/></svg><b>Red bookmark</b></div><div class="rw" style="top:13em"><u>32</u><b>As-Sajdah</b><svg class="yes" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></svg></div><div class="rw" style="top:17em"><u>67</u><b>Al-Mulk</b><svg class="" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></svg><svg class="yes lit" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></svg></div><div class="tip t1" style="right:2.6em;left:auto;top:21em;margin-right:-1.2em"></div></div><div><h2>Find your place</h2><p>The menu opens any Surah, Juz or page, your last read and your bookmarks. Tap a heart to keep a Surah in Favourites.</p></div></section>
 <section class="card" data-web><div class="sc ic"><img alt="" src="icon-192.png"></div><div><h2>Read without internet</h2><p>Open your browser’s Share menu and choose Add to Home Screen. Then keep the app open on Wi-Fi until the menu says all 604 pages are saved.</p></div></section>
-</div>
+</div></div>
 <footer><div id="dots" aria-hidden="true"></div><button id="tn">Next</button></footer></dialog>
 <p id="say" role="status"></p>
 <div id="dim"></div>
@@ -300,14 +301,22 @@ let hush;const say=t=>{$('say').textContent=t;$('say').className='on';clearTimeo
 // Tutorial
 if(window.claude)document.querySelector('[data-web]').remove(); // that card is only true on the website
 const cards=[...document.querySelectorAll('.card')],tour=$('tour');let card=-1;$('dots').append(...cards.map(()=>el('i')));
-const turnTo=i=>{if(i===card)return;card=i;cards.forEach((c,k)=>{c.classList.toggle('on',k===i);$('dots').children[k].classList.toggle('on',k===i)});
-  $('tcount').textContent=`${i+1} of ${cards.length}`;$('tn').textContent=i===cards.length-1?'Start reading':'Next'};
-const teach=()=>{if(sheet.open)sheet.close();shut();if(!tour.open)tour.showModal();$('cards').scrollLeft=0;card=-1;turnTo(0);
+// The cards follow the finger and then always glide to a whole card, so they can never rest between two
+const reel=$('reel'),rest=()=>{reel.classList.remove('drag');reel.style.transform=`translate3d(${-100*card}%,0,0)`};
+const turnTo=i=>{i=Math.max(0,Math.min(cards.length-1,i));if(i!==card){card=i;cards.forEach((c,k)=>{c.classList.toggle('on',k===i);$('dots').children[k].classList.toggle('on',k===i)});
+  $('tcount').textContent=`${i+1} of ${cards.length}`;$('tn').textContent=i===cards.length-1?'Start reading':'Next'}rest()};
+let grip=null;
+$('cards').addEventListener('pointerdown',e=>{if(!e.isPrimary||e.button)return;grip={x:e.clientX,t:e.timeStamp,d:0,id:e.pointerId};try{$('cards').setPointerCapture(e.pointerId)}catch{}});
+$('cards').addEventListener('pointermove',e=>{if(!grip||e.pointerId!==grip.id)return;let d=grip.d=e.clientX-grip.x;if(Math.abs(d)<4)return;
+  if(d>0&&!card||d<0&&card===cards.length-1)d/=3;reel.classList.add('drag');reel.style.transform=`translate3d(calc(${-100*card}% + ${d}px),0,0)`});
+const drop=e=>{if(!grip||e.pointerId!==grip.id)return;const{d,t}=grip,fast=Math.abs(d)>24&&Math.abs(d)/Math.max(1,e.timeStamp-t)>.35;grip=null;
+  turnTo(fast||Math.abs(d)>$('cards').clientWidth*.22?card-Math.sign(d):card)};
+for(const t of['pointerup','pointercancel','lostpointercapture'])$('cards').addEventListener(t,drop);
+tour.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();turnTo(card+d)}});
+const teach=()=>{if(sheet.open)sheet.close();shut();if(!tour.open)tour.showModal();card=-1;reel.classList.add('drag');turnTo(0);
   load().then(w=>{$('tmean').textContent=w[lang]['1:1'];$('tmean').lang=lang;$('tmean').dir=lang==='dv'?'rtl':'ltr'}).catch(()=>{})};
-$('cards').addEventListener('scroll',()=>turnTo(Math.max(0,Math.min(cards.length-1,Math.round($('cards').scrollLeft/$('cards').clientWidth)))),{passive:true});
-$('tn').onclick=()=>{if(card===cards.length-1)tour.close();else cards[card+1].scrollIntoView({inline:'center',block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})};
+$('tn').onclick=()=>{if(card===cards.length-1)tour.close();else turnTo(card+1)};
 $('tx').onclick=()=>tour.close();tour.onclose=()=>put('quran-tour',1);$('howto').onclick=()=>teach();
-addEventListener('resize',()=>{if(tour.open)cards[card]?.scrollIntoView({inline:'center',block:'nearest',behavior:'instant'})});
 let menu='full',picking=false;
 const flag=i=>{const g=$('mark').firstElementChild.cloneNode(true);g.classList.add('m'+i);g.setAttribute('role','img');g.setAttribute('aria-label',COLOR[i]+' bookmark');return g};
 const contents=()=>{shut();const L=$('list');L.replaceChildren();let sec,box;
